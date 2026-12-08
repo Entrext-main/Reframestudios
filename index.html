@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reframe Studios</title>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--card:#f6f5f2;--ink:#14141f;--mute:#6f6f76;--line:#e8e6e1;--acc:#d4431f;color-scheme:light;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -149,7 +149,7 @@ footer{padding:36px 0 56px;color:var(--mute);font-size:.95rem;border-top:1px sol
 .chp{display:flex;align-items:center}
 .chp span{padding:14px 26px;border:1px solid var(--line);border-radius:999px;margin-right:14px;font-size:1.05rem;background:var(--card)}
 .chp span:nth-child(3n){background:var(--acc);border-color:var(--acc);color:#fff}
-.pin{height:210vh;position:relative}
+
 .stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);display:flex;flex-direction:column;gap:30px}
 .st{position:relative;min-height:clamp(200px,30vh,280px)}
 .st>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
@@ -190,7 +190,7 @@ html.lenis,html.lenis body{height:auto}
 .reel::before{left:0;background:linear-gradient(90deg,var(--bg),rgba(255,255,255,0))}.reel::after{right:0;background:linear-gradient(270deg,var(--bg),rgba(255,255,255,0))}
 .ring{will-change:transform;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:orbit 64s linear infinite}
 @keyframes orbit{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
-.vc{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:calc(var(--w)*.09);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i)*17.142857deg)) translateZ(var(--R)) rotateY(180deg);color:#fff;}
+.vc{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:calc(var(--w)*.09);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i)*17.142857deg)) translateZ(var(--R)) rotateY(180deg);color:#fff;box-shadow:0 30px 50px -34px rgba(20,20,31,.55)}
 .vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vc .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--w)*.1)}
 .vc.has .ph{display:none}
@@ -205,6 +205,55 @@ html.lenis,html.lenis body{height:auto}
 .c1::after{box-shadow:inset 0 0 0 1px rgba(20,20,31,.1)}
 .vc small{display:flex;align-items:center;gap:.6em}.vc small::before{content:"";border-left:.8em solid currentColor;border-block:.5em solid transparent}
 @media(prefers-reduced-motion:reduce){.spin,.vc .pb b{animation:none}}
+.pin{height:250vh;position:relative}
+.stg{display:grid;gap:26px}
+@media(min-width:900px){.stg{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}.sl{display:flex;flex-direction:column;gap:40px}}
+.heads,.panels{display:grid}
+.heads>*,.panels>*{grid-area:1/1;min-width:0;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.heads>.on,.panels>.on{opacity:1;transform:none;pointer-events:auto}
+.heads .l{font-size:.9rem;font-weight:500;color:var(--mute);margin:0 0 14px}
+.ht{font-size:clamp(1.7rem,3.9vw,3.1rem);letter-spacing:-.035em;line-height:1.12;font-weight:500;margin:0}
+.ht.g{color:var(--mute)}
+.rl{margin-top:6px}
+.rail b{transition:transform .7s cubic-bezier(.22,1,.36,1);transform:scaleX(.33)}
+.stp span{transition:color .3s}.stp span.on{color:var(--ink);font-weight:600}
+.cap{text-align:center;color:var(--mute);font-size:.95rem;margin:16px auto 0;max-width:26em}
+.prc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,36px);color:var(--mute)}
+.pt{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.prc h4{font-size:clamp(1.18rem,1.7vw,1.4rem);line-height:1.3;color:var(--ink);font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+.prc p{margin:0 0 16px;font-size:1.02rem;line-height:1.6}
+.pf{border-top:1px solid var(--line);padding-top:14px;font-size:.88rem}
+.sf{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.01em}
+.rfc{background:#faf6f0;border:1px solid #efe3d8;border-radius:16px;padding:clamp(22px,3vw,32px)}
+.wl{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.rfc h4{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.12;color:#1c1612;margin:16px 0 18px}
+.rfc p{margin:0 0 20px;color:#5c5650;line-height:1.55}
+.chs{display:flex;flex-wrap:wrap;gap:10px}
+.chs span{padding:10px 18px;border-radius:999px;background:#fff;border:1px solid #ead9cb;font-weight:500;font-size:.95rem;color:#1c1612}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ov{grid-row:span 2;background:#2c1e21;color:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;min-height:clamp(330px,34vw,420px)}
+.ov .wl{color:#f0a58f}
+.ov h4{font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1.12;margin:14px 0 0;color:#fff}
+.pb2{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.pb2 b{font-weight:500}
+.pc{width:44px;height:44px;border:2px solid #fff;border-radius:50%;position:relative}
+.pc::after{content:"";position:absolute;left:17px;top:12px;border-left:13px solid #fff;border-block:8px solid transparent}
+.ol{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.who u{text-decoration:none;width:42px;height:42px;border-radius:50%;background:#efe7df;display:grid;place-items:center;font-weight:500;color:#5c5650;flex:none}
+.who b{display:block;font-weight:600;font-size:.95rem;line-height:1.25}.who small{color:var(--mute);font-size:.85rem}
+.ol p{margin:0;font-size:.95rem;line-height:1.5}
+.opf{background:#f5efe6;border:1px solid #eadfce;border-radius:14px;padding:16px}
+.pl2{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6b655d}
+.opf h4{font-size:1.15rem;line-height:1.15;color:#1c1612;margin:10px 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols i{display:block;height:20px;background:repeating-linear-gradient(#d8cdbb 0 5px,transparent 5px 10px);border-radius:2px}
+@media(prefers-reduced-motion:reduce){.pin{height:auto}.heads,.panels{display:flex;flex-direction:column;gap:24px}.heads>*,.panels>*{opacity:1;transform:none;pointer-events:auto}.rl{display:none}}
+.pm{background:var(--card);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.pimg{width:104px;height:104px;border-radius:50%;object-fit:cover;margin-bottom:28px;background:#e8e4dc;display:block}
+.pm h3{font-size:1.5rem}
+.pm .rl{color:var(--acc);font-weight:500;font-size:.92rem;margin:6px 0 14px}
+.pm p{margin:0;color:var(--mute);font-size:.98rem;line-height:1.55}
+.vb{font-size:.9rem;margin-top:6px;color:var(--mute)}.vb a{color:var(--ink);border-bottom:1px solid var(--line)}.vb a:hover{border-color:var(--acc)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
 .in.rv{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
@@ -215,7 +264,7 @@ html.lenis,html.lenis body{height:auto}
 <header><div class="wrap nav">
   <a class="logo" href="#top">Reframe Studios</a>
   <nav class="links" id="lk"><a href="#packages">Packages</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="btn s sm" href="#contact">Talk to Reframe</a>
+  <a class="btn s sm" href="https://cal.com/reframe-yl5t3x/30min" target="_blank" rel="noopener">Talk to Reframe</a>
   <button class="menu" id="mn">Menu</button>
 </div></header>
 
@@ -224,7 +273,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="top rv">
     <h1 class="split">Be the investor founders already know before the first meeting.</h1>
     <div><p class="lead">Reframe turns investment thinking, partner expertise and portfolio stories into content that builds visibility, credibility and stronger relationships.</p>
-    <div class="cta"><a class="btn s" href="#work">Explore our work</a><a class="btn" href="#contact">Talk to Reframe</a></div></div>
+    <div class="cta"><a class="btn s" href="#work">Explore our work</a><a class="btn" href="https://cal.com/reframe-yl5t3x/30min" target="_blank" rel="noopener">Talk to Reframe</a></div></div>
   </div>
   <div class="lg rv"><p>Firms that built their name through content</p><div class="mq" aria-hidden="true"><div class="tr wm"><span>Andreessen Horowitz</span><span>20VC</span><span>First Round Capital</span><span>Sequoia Capital</span><span>Lightspeed</span><span>Not Boring Capital</span><span>Y Combinator</span><span>Greylock</span><span>Blume Ventures</span><span>AJVC</span><span>Andreessen Horowitz</span><span>20VC</span><span>First Round Capital</span><span>Sequoia Capital</span><span>Lightspeed</span><span>Not Boring Capital</span><span>Y Combinator</span><span>Greylock</span><span>Blume Ventures</span><span>AJVC</span><span>Andreessen Horowitz</span><span>20VC</span><span>First Round Capital</span><span>Sequoia Capital</span><span>Lightspeed</span><span>Not Boring Capital</span><span>Y Combinator</span><span>Greylock</span><span>Blume Ventures</span><span>AJVC</span><span>Andreessen Horowitz</span><span>20VC</span><span>First Round Capital</span><span>Sequoia Capital</span><span>Lightspeed</span><span>Not Boring Capital</span><span>Y Combinator</span><span>Greylock</span><span>Blume Ventures</span><span>AJVC</span></div></div></div>
   <div class="reel" aria-label="Short-form stories, 20 to 30 seconds each"><div class="ring spin"><div class="vc c0" style="--i:0" data-k="0"><div class="ph"><span class="t">Why We Invested</span><p>The regulatory inflection that won our conviction.</p><div><div class="pb"><b></b></div><small>0:24</small></div></div></div><div class="vc c1" style="--i:1" data-k="1"><div class="ph"><span class="t">The 30 Seconds Worth Hearing</span><p>One idea from the partner who knows it best.</p><div><div class="pb"><b></b></div><small>0:28</small></div></div></div><div class="vc c2" style="--i:2" data-k="2"><div class="ph"><span class="t">Partner POV</span><p>A partner’s point of view, in 30 seconds.</p><div><div class="pb"><b></b></div><small>0:21</small></div></div></div><div class="vc c3" style="--i:3" data-k="3"><div class="ph"><span class="t">Portfolio story</span><p>Why this company, and why now.</p><div><div class="pb"><b></b></div><small>0:30</small></div></div></div><div class="vc c4" style="--i:4" data-k="4"><div class="ph"><span class="t">Event recap</span><p>The best moment from the room.</p><div><div class="pb"><b></b></div><small>0:26</small></div></div></div><div class="vc c5" style="--i:5" data-k="5"><div class="ph"><span class="t">Partner interview</span><p>The thinking behind the thesis.</p><div><div class="pb"><b></b></div><small>0:23</small></div></div></div><div class="vc c0" style="--i:6" data-k="6"><div class="ph"><span class="t">Founder story</span><p>The story behind the story.</p><div><div class="pb"><b></b></div><small>0:25</small></div></div></div><div class="vc c0" style="--i:7" data-k="0"><div class="ph"><span class="t">Why We Invested</span><p>The regulatory inflection that won our conviction.</p><div><div class="pb"><b></b></div><small>0:24</small></div></div></div><div class="vc c1" style="--i:8" data-k="1"><div class="ph"><span class="t">The 30 Seconds Worth Hearing</span><p>One idea from the partner who knows it best.</p><div><div class="pb"><b></b></div><small>0:28</small></div></div></div><div class="vc c2" style="--i:9" data-k="2"><div class="ph"><span class="t">Partner POV</span><p>A partner’s point of view, in 30 seconds.</p><div><div class="pb"><b></b></div><small>0:21</small></div></div></div><div class="vc c3" style="--i:10" data-k="3"><div class="ph"><span class="t">Portfolio story</span><p>Why this company, and why now.</p><div><div class="pb"><b></b></div><small>0:30</small></div></div></div><div class="vc c4" style="--i:11" data-k="4"><div class="ph"><span class="t">Event recap</span><p>The best moment from the room.</p><div><div class="pb"><b></b></div><small>0:26</small></div></div></div><div class="vc c5" style="--i:12" data-k="5"><div class="ph"><span class="t">Partner interview</span><p>The thinking behind the thesis.</p><div><div class="pb"><b></b></div><small>0:23</small></div></div></div><div class="vc c0" style="--i:13" data-k="6"><div class="ph"><span class="t">Founder story</span><p>The story behind the story.</p><div><div class="pb"><b></b></div><small>0:25</small></div></div></div><div class="vc c0" style="--i:14" data-k="0"><div class="ph"><span class="t">Why We Invested</span><p>The regulatory inflection that won our conviction.</p><div><div class="pb"><b></b></div><small>0:24</small></div></div></div><div class="vc c1" style="--i:15" data-k="1"><div class="ph"><span class="t">The 30 Seconds Worth Hearing</span><p>One idea from the partner who knows it best.</p><div><div class="pb"><b></b></div><small>0:28</small></div></div></div><div class="vc c2" style="--i:16" data-k="2"><div class="ph"><span class="t">Partner POV</span><p>A partner’s point of view, in 30 seconds.</p><div><div class="pb"><b></b></div><small>0:21</small></div></div></div><div class="vc c3" style="--i:17" data-k="3"><div class="ph"><span class="t">Portfolio story</span><p>Why this company, and why now.</p><div><div class="pb"><b></b></div><small>0:30</small></div></div></div><div class="vc c4" style="--i:18" data-k="4"><div class="ph"><span class="t">Event recap</span><p>The best moment from the room.</p><div><div class="pb"><b></b></div><small>0:26</small></div></div></div><div class="vc c5" style="--i:19" data-k="5"><div class="ph"><span class="t">Partner interview</span><p>The thinking behind the thesis.</p><div><div class="pb"><b></b></div><small>0:23</small></div></div></div><div class="vc c0" style="--i:20" data-k="6"><div class="ph"><span class="t">Founder story</span><p>The story behind the story.</p><div><div class="pb"><b></b></div><small>0:25</small></div></div></div></div></div>
@@ -235,7 +284,21 @@ html.lenis,html.lenis body{height:auto}
 
 <section style="padding-top:clamp(28px,4vw,56px)"><div class="wrap">
   <div class="hd rv" style="margin-bottom:8px"><p class="k">The transformation</p><h2>A fund announcement tells people what happened. Good content tells them why it mattered.</h2><p>Strong thinking often gets used once and disappears. We find the idea worth carrying forward and give it a clearer form.</p></div>
-  <div class="pin" id="pin"><div class="stick"><div class="st"><div class="a" id="sa"><p class="l">Starting point</p><q>Fund IV announces $25M growth round in logistics provider Acme Ltd.</q></div><div class="b" id="sb"><p class="l">Reframed angle</p><p class="t" id="tt">The regulatory inflection that won our conviction.</p></div></div><div><div class="rail"><b id="rb"></b></div><div class="stp" id="sp"><span class="on">Starting point</span><span>Reframed angle</span><span>Output</span></div></div><div class="out" id="ot"><div class="oc"><div class="m v"><i></i></div><b>Video</b><small>Why We Invested · 0:30</small></div><div class="oc"><div class="m"><u></u><u></u><u></u></div><b>Social</b><small>Posts and short clips</small></div><div class="oc"><div class="m"><u></u><u></u><u></u></div><b>Print</b><small>Editorial feature</small></div></div></div></div>
+  <div class="pin" id="pin"><div class="stick"><div class="stg">
+    <div class="sl">
+      <div class="heads">
+        <div class="on"><p class="l">Starting point</p><p class="ht g">Fund IV leads a ₹200 Cr growth round in a Pune freight company.</p></div>
+        <div><p class="l">Reframed angle</p><p class="ht">We find the story the announcement leaves out.</p></div>
+        <div><p class="l">Output</p><p class="ht">One story, cut for every place your audience looks.</p></div>
+      </div>
+      <div class="rl"><div class="rail"><b id="rb"></b></div><div class="stp" id="sp"><span class="on">Starting point</span><span>Reframed angle</span><span>Output</span></div></div>
+    </div>
+    <div class="sr"><div class="panels">
+      <div class="on"><div class="prc"><div class="pt"><span>Press release</span><span>Mumbai, 12 March</span></div><h4>Fund IV announces ₹200 Cr investment in Pune-based freight operator</h4><p>Fund IV today announced it has led a ₹200 Cr growth round in a leading logistics provider. The investment will support expansion, technology upgrades and entry into new markets.</p><p>“We are pleased to partner with the team on its next phase of growth,” said a Partner at Fund IV.</p><div class="pf">About Fund IV · Media contact · Ends</div></div><p class="cap">What most funds publish. Accurate, and forgotten by lunch.</p></div>
+      <div><div class="rfc"><span class="wl">Why we invested</span><h4 class="sf">A 20-year-old trucking business is our bet on how India moves goods.</h4><p>The founder started with two trucks. Here is what the partners saw that a press release can’t say.</p><div class="chs"><span>The founder</span><span>The market</span><span>Why now</span></div></div></div>
+      <div><div class="og"><div class="ov"><span class="wl">Why we invested</span><h4 class="sf">Why we bet on a trucking company</h4><div class="pb2"><i class="pc"></i><b>0:24</b></div></div><div class="ol"><div class="who"><u>P</u><div><b>Partner, Fund IV</b><small>LinkedIn post</small></div></div><p>Two trucks to a national fleet. Here’s why we backed them.</p></div><div class="opf"><span class="pl2">Print feature</span><h4 class="sf">The trucker who out-planned the market</h4><div class="cols"><i></i><i></i></div></div></div><p class="cap">One deal. A film, a post and a feature people remember.</p></div>
+    </div></div>
+  </div></div></div>
   <div class="pil" style="margin-top:32px">
     <div class="rv"><h3>Investment Thinking</h3><p>The reasoning behind the deal, made clear.</p></div>
     <div class="rv" style="--d:.1s"><h3>Partner Expertise</h3><p>The people founders meet, in their own voice.</p></div>
@@ -265,20 +328,20 @@ html.lenis,html.lenis body{height:auto}
 <section id="about" style="padding-top:0"><div class="wrap">
   <div class="hd rv"><h2>About Reframe</h2><p>Thoughtful content starts with people.</p></div>
   <div class="team">
-    <div class="p rv"><div class="av">A</div><h3>Name Surname</h3><span>Job title</span></div>
-    <div class="p rv" style="--d:.1s"><div class="av">B</div><h3>Name Surname</h3><span>Job title</span></div>
-    <div class="p rv" style="--d:.2s"><div class="av">C</div><h3>Name Surname</h3><span>Job title</span></div>
+    <div class="pm rv"><img class="pimg" src="assets/vrushali-hirpara.jpg" alt="Vrushali Hirpara" width="104" height="104"><h3>Vrushali Hirpara</h3><span class="rl">Head of Marketing &amp; Growth · Co-founder</span><p>Brand and growth strategist from IIM Indore. Writes A Marketer’s Journal, breaking down why brand decisions work.</p></div>
+    <div class="pm rv" style="--d:0.1s"><img class="pimg" src="assets/derrick-david.jpg" alt="Derrick David" width="104" height="104"><h3>Derrick David</h3><span class="rl">Head of Product · Co-founder</span><p>Senior filmmaker and post-production lead. Turns raw, unscripted footage into cinematic short-form stories.</p></div>
+    <div class="pm rv" style="--d:0.2s"><img class="pimg" src="assets/manthan-gupta.jpg" alt="Manthan Gupta" width="104" height="104"><h3>Manthan Gupta</h3><span class="rl">Founding team · Entrext</span><p>Founder and CEO of Entrext, Reframe’s parent company. A venture builder who also built the music and creator company MnA Studios.</p></div>
   </div>
 </div></section>
 
 <section id="contact" style="padding-top:0"><div class="wrap">
-  <div class="close rv"><h2>There is probably a better story already sitting inside your firm. Let’s find it.</h2><a class="btn" href="mailto:hello@reframestudios.com">Talk to Reframe</a><div class="mq" aria-hidden="true"><div class="tr r mqt"><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span></div></div></div>
+  <div class="close rv"><h2>There is probably a better story already sitting inside your firm. Let’s find it.</h2><a class="btn" href="https://cal.com/reframe-yl5t3x/30min" target="_blank" rel="noopener">Talk to Reframe</a><div class="mq" aria-hidden="true"><div class="tr r mqt"><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span><i></i><span>Let’s find it</span></div></div></div>
 </div></section>
 </main>
 
 <footer><div class="wrap fr">
-  <span class="logo">Reframe Studios</span>
-  <nav><a href="#packages">Packages</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" rel="noopener">LinkedIn</a></nav>
+  <div><span class="logo">Reframe Studios</span><div class="vb">A venture by <a href="https://entrext.com" target="_blank" rel="noopener">Entrext</a></div></div>
+  <nav><a href="#packages">Packages</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/reframestudioz/" target="_blank" rel="noopener">LinkedIn</a></nav>
 </div></footer>
 
 <script>
@@ -299,7 +362,9 @@ html.lenis,html.lenis body{height:auto}
   var pr=document.getElementById('prog'),pin=document.getElementById('pin'),sa=document.getElementById('sa'),sb=document.getElementById('sb'),rb=document.getElementById('rb'),sp=document.querySelectorAll('#sp span'),ot=document.getElementById('ot');
   var works=[].slice.call(document.querySelectorAll('.w .im img')),anims=[];
   document.querySelectorAll('.tr,.spin').forEach(function(t){var a=t.getAnimations&&t.getAnimations()[0];if(a)anims.push(a)});
-  var cl=function(v){return Math.min(1,Math.max(0,v))},last=scrollY,boost=0,rate=1,queued=false,pinOn=true;
+  var cl=function(v){return Math.min(1,Math.max(0,v))},last=scrollY,boost=0,rate=1,queued=false,pinOn=true,cur=-1,top0=84,stick=pin&&pin.firstElementChild,hdr=document.querySelector('header');
+  function layout(){if(!stick)return;var sh=stick.offsetHeight,min=hdr.getBoundingClientRect().bottom+14;top0=Math.max(min,(innerHeight-sh)/2);stick.style.top=top0+'px'}
+  layout();addEventListener('resize',layout);addEventListener('load',layout);
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e){pinOn=e[0].isIntersecting},{rootMargin:'200px 0px'}).observe(pin);
   }
@@ -311,13 +376,8 @@ html.lenis,html.lenis body{height:auto}
     if(!rm){
       boost+=(Math.min(Math.abs(y-last),70)/7-boost)*.12;last=y;
       var nr=boost<.05?1:1+boost;if(Math.abs(nr-rate)>.06||(nr===1&&rate!==1)){rate=nr;anims.forEach(function(a){a.playbackRate=rate})}
-      if(pin&&pinOn){var r=pin.getBoundingClientRect(),p=cl((84-r.top)/(r.height-pin.firstElementChild.offsetHeight)),f=cl((p-.18)/.2),q=cl((p-.4)/.4);
-        sa.style.opacity=1-f;sa.style.transform='translateY('+(-f*36)+'px)';
-        sb.style.opacity=cl((p-.3)/.1);
-        ws.forEach(function(w,i){w.classList.toggle('on',i/ws.length<q)});
-        rb.style.transform='scaleX('+p+')';
-        var st=p<.3?0:(p<.85?1:2);sp.forEach(function(e,i){e.classList.toggle('on',i<=st)});
-        ot.classList.toggle('on',p>.72)}
+      if(pin&&pinOn){var r=pin.getBoundingClientRect(),p=cl((top0-r.top)/(r.height-stick.offsetHeight)),st=p<.34?0:(p<.67?1:2);
+        if(st!==cur){cur=st;[].forEach.call(document.querySelectorAll('.heads>*,.panels>*'),function(e,i){e.classList.toggle('on',i%3===st)});sp.forEach(function(e,i){e.classList.toggle('on',i===st)});rb.style.transform='scaleX('+((st+1)/3)+')'}}
       works.forEach(function(im){if(!im._on)return;var b=im.parentNode.getBoundingClientRect();im.style.transform='scale(1.16) translateY('+(((b.top+b.height/2-vh/2)/vh)*-9)+'%)'});
       if(boost>.05||rate!==1)request()
     }
@@ -344,21 +404,22 @@ html.lenis,html.lenis body{height:auto}
 /* One clip per frame (7 clips, repeated around the ring). Silent, 5-6s, 9:16 MP4. */
 var CLIPS=['assets/clips/01.mp4','assets/clips/02.mp4','assets/clips/03.mp4','assets/clips/04.mp4','assets/clips/05.mp4','assets/clips/06.mp4','assets/clips/07.mp4'];
 (function(){
-  function blob(d){var p=d.split(','),b=atob(p[1]),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);return URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}
+  function blob(d){try{var p=d.split(','),b=atob(p[1]),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);return URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}catch(e){return d}}
   var urls=CLIPS.map(function(d){return d&&d.indexOf('data:')===0?blob(d):d}),vids=[];
   document.querySelectorAll('.vc').forEach(function(c){var k=+c.dataset.k,u=urls[k];if(!u)return;
-    var v=document.createElement('video');v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.preload='none';v.disablePictureInPicture=true;
-    v.addEventListener('loadeddata',function(){c.classList.add('has')});
+    var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.preload='auto';
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disablePictureInPicture=true;
+    var ok=function(){c.classList.add('has')};
+    v.addEventListener('loadeddata',ok);v.addEventListener('canplay',ok);v.addEventListener('playing',ok);
     v.addEventListener('error',function(){if(CLIPS[k].indexOf('data:')===0&&v.src!==CLIPS[k])v.src=CLIPS[k]});
-    c.insertBefore(v,c.firstChild);v._i=+c.style.getPropertyValue('--i');v._k=k;v._u=u;v._s=false;vids.push(v)});
+    v.src=u;c.insertBefore(v,c.firstChild);v._i=+c.style.getPropertyValue('--i');v._k=k;vids.push(v)});
+  setTimeout(function(){vids.forEach(function(v){if(v.readyState<2&&CLIPS[v._k].indexOf('data:')===0&&v.src!==CLIPS[v._k]){v.src=CLIPS[v._k];v.load()}})},4000);
   var ring=document.querySelector('.ring'),reel=document.querySelector('.reel'),N=21,on=true;
-  var moving=false,mt;addEventListener('scroll',function(){if(!moving){moving=true;tick()}clearTimeout(mt);mt=setTimeout(function(){moving=false;tick()},180)},{passive:true});
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting;tick()},{rootMargin:'100px 0px'}).observe(reel);
   function tick(){var rot=0,an=ring.getAnimations&&ring.getAnimations()[0];
     if(an&&an.effect){var d=an.effect.getComputedTiming().duration;rot=-360*((an.currentTime%d)/d)}
     vids.forEach(function(v){var th=(((v._i*360/N+rot)%360)+360)%360,df=Math.abs(th-180);
-      if(df<115&&!v._s){v._s=true;v.preload='auto';v.src=v._u}
-      if(on&&!moving&&!document.hidden&&df<40){if(v.paused&&v._s){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}else if(!v.paused)v.pause()})}
+      if(on&&!document.hidden&&df<85){if(v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}else if(!v.paused)v.pause()})}
   setInterval(tick,400);tick();
 })();
 </script>
